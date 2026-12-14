@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@200;300;400;500;600&family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Cinzel:wght@400;500;600&family=Pinyon+Script&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@200;300;400;500;600&family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500;1,600&family=Cinzel:wght@400;500;600;700&family=Montserrat:wght@400;500;600;700&family=Playball&display=swap');
 @import "tailwindcss";
 
 @theme {
@@ -7,7 +7,8 @@
   --font-display: "Great Vibes", cursive;
   --font-cinzel: "Cinzel", serif;
   --font-cormorant: "Cormorant Garamond", serif;
-  --font-script: "Pinyon Script", cursive;
+  --font-script: "Playball", cursive;
+  --font-montserrat: "Montserrat", sans-serif;
 
   --color-brand-gold: #555555;
   --color-brand-gold-light: #AAAAAA;
@@ -64,6 +65,14 @@
   }
 }
 
+/* Heavier default weights so the invitation text stands out on the ivory background */
+@layer components {
+  .font-cormorant,
+  .font-cinzel {
+    font-weight: 600;
+  }
+}
+
 @layer utilities {
   .glass {
     @apply bg-white/40 backdrop-blur-md border border-white/20 shadow-xl;
@@ -78,7 +87,7 @@
   }
 
   .text-gold-foil {
-    background: linear-gradient(180deg, #C9A65A 0%, #A68846 45%, #7A5E26 100%);
+    background: linear-gradient(180deg, #A57C2C 0%, #805E1E 45%, #5A4210 100%);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;

@@ -96,7 +96,7 @@ export const HeroContent: React.FC<HeroContentProps> = ({ onStart }) => {
               transition={{ delay: 0.6, duration: 1 }}
             >
               <motion.span
-                className="font-cinzel uppercase tracking-[0.4em] text-[clamp(0.65rem,3cqw,0.85rem)] text-[#1A1A1A] bg-[#FBF8F3]/80 px-5 py-2 border border-[#A68846]/50"
+                className="font-montserrat font-bold uppercase tracking-[0.4em] text-[clamp(0.65rem,2.8cqw,0.8rem)] text-[#1A1A1A] bg-[#FBF8F3]/80 px-5 py-2 border border-[#A68846]/50"
                 animate={{ opacity: [1, 0.45, 1] }}
                 transition={{ duration: 2.2, repeat: Infinity, ease: 'easeInOut' }}
               >
@@ -122,10 +122,10 @@ export const HeroContent: React.FC<HeroContentProps> = ({ onStart }) => {
                     variants={fade}
                     className="mb-[5cqh] flex flex-col items-center"
                   >
-                    <span className="font-cinzel text-[#1A1A1A] uppercase tracking-[0.35em] text-[clamp(0.55rem,2.6cqw,0.8rem)]">
+                    <span className="font-montserrat font-bold uppercase text-[#1A1A1A] tracking-[0.3em] text-[clamp(0.55rem,2.5cqw,0.75rem)]">
                       We cordially invite
                     </span>
-                    <span className="font-cormorant italic text-[#8C6A2F] mt-1 text-[clamp(1rem,5.5cqw,1.8rem)] leading-tight">
+                    <span className="font-cormorant italic text-[#6B4E17] mt-1 text-[clamp(1rem,5.5cqw,1.8rem)] leading-tight">
                       {prefix ? `${prefix} ` : ''}{name}
                     </span>
                   </motion.span>
@@ -133,14 +133,14 @@ export const HeroContent: React.FC<HeroContentProps> = ({ onStart }) => {
 
                 <motion.span
                   variants={fade}
-                  className="font-cinzel text-[#1A1A1A] uppercase tracking-[0.45em] text-[clamp(0.55rem,2.5cqw,0.8rem)] mb-[3cqh]"
+                  className="font-montserrat font-bold uppercase text-[#1A1A1A] tracking-[0.4em] text-[clamp(0.55rem,2.5cqw,0.75rem)] mb-[3cqh]"
                 >
                   The Wedding Of
                 </motion.span>
 
                 <motion.span
                   variants={fade}
-                  className="font-script text-gold-foil leading-[1.05] text-[clamp(3rem,17cqw,6.5rem)]"
+                  className="font-script text-gold-foil leading-[1.05] text-[clamp(2.75rem,16cqw,6rem)]"
                 >
                   Dilki
                 </motion.span>
@@ -151,28 +151,28 @@ export const HeroContent: React.FC<HeroContentProps> = ({ onStart }) => {
                   aria-label="and"
                 >
                   <span className="h-px w-[10cqw] bg-gradient-to-r from-transparent to-[#A68846]" />
-                  <span className="font-cormorant italic text-[#1A1A1A] text-[clamp(1.1rem,6cqw,2.2rem)]">&amp;</span>
+                  <span className="font-script text-[#6B4E17] text-[clamp(1.1rem,6cqw,2.2rem)]">&amp;</span>
                   <span className="h-px w-[10cqw] bg-gradient-to-l from-transparent to-[#A68846]" />
                 </motion.span>
 
                 <motion.span
                   variants={fade}
-                  className="font-script text-gold-foil leading-[1.05] text-[clamp(3rem,17cqw,6.5rem)]"
+                  className="font-script text-gold-foil leading-[1.05] text-[clamp(2.75rem,16cqw,6rem)]"
                 >
                   Dilan
                 </motion.span>
 
                 <motion.span
                   variants={fade}
-                  className="mt-[4cqh] font-cinzel text-[#1A1A1A] tracking-[0.4em] text-[clamp(0.7rem,3.2cqw,1rem)]"
+                  className="mt-[4cqh] font-cinzel font-bold text-[#1A1A1A] tracking-[0.2em] text-[clamp(0.95rem,4.6cqw,1.5rem)]"
                 >
                   24 · 01 · 2027
                 </motion.span>
                 <motion.span
                   variants={fade}
-                  className="mt-[1.2cqh] font-cormorant italic text-[#3A3A3A] tracking-[0.12em] text-[clamp(0.8rem,3.6cqw,1.15rem)]"
+                  className="mt-[1.2cqh] font-cinzel text-[#1A1A1A] tracking-[0.04em] leading-relaxed text-[clamp(0.75rem,3.4cqw,1.1rem)]"
                 >
-                  Sirimali Grand Meridian, Narammala
+                  Sirimali Grand Meridian,<br />Narammala
                 </motion.span>
               </h1>
             </motion.div>

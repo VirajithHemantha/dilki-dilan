@@ -48,12 +48,12 @@ export const Countdown: React.FC<CountdownProps> = ({ targetDate }) => {
               className={`flex flex-col items-center gap-2 ${i > 0 ? 'border-l border-[#A68846]/30' : ''}`}
             >
               <span
-                className="font-cormorant font-medium text-4xl sm:text-6xl leading-none text-[#1A1A1A]"
+                className="font-script text-4xl sm:text-6xl leading-none text-[#1A1A1A]"
                 style={{ fontVariantNumeric: 'tabular-nums' }}
               >
                 {String(item.value).padStart(2, '0')}
               </span>
-              <span className="font-cinzel uppercase text-[0.6rem] sm:text-xs tracking-[0.25em] text-[#8C6A2F]">
+              <span className="font-montserrat font-bold uppercase text-[0.55rem] sm:text-xs tracking-[0.1em] sm:tracking-[0.2em] text-[#6B4E17]">
                 {item.label}
               </span>
             </div>
