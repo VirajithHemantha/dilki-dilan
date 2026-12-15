@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { useSearchParams } from 'react-router-dom';
+import { useGuestName } from '../guest';
 
 const VIDEO_SRC = '/hero-intro.mp4';
 const FIRST_FRAME_SRC = '/hero-first-frame.jpg';
@@ -14,9 +14,7 @@ interface HeroContentProps {
 }
 
 export const HeroContent: React.FC<HeroContentProps> = ({ onStart }) => {
-  const [searchParams] = useSearchParams();
-  const prefix = searchParams.get('prefix');
-  const name = searchParams.get('name');
+  const guestName = useGuestName();
 
   const videoRef = useRef<HTMLVideoElement>(null);
   const [started, setStarted] = useState(false);
@@ -117,7 +115,7 @@ export const HeroContent: React.FC<HeroContentProps> = ({ onStart }) => {
               variants={{ hidden: {}, show: { transition: { staggerChildren: 0.35, delayChildren: 0.4 } } }}
             >
               <h1 className="flex flex-col items-center">
-                {name && (
+                {guestName && (
                   <motion.span
                     variants={fade}
                     className="mb-[5cqh] flex flex-col items-center"
@@ -126,7 +124,10 @@ export const HeroContent: React.FC<HeroContentProps> = ({ onStart }) => {
                       We cordially invite
                     </span>
                     <span className="font-cormorant italic text-[#6B4E17] mt-1 text-[clamp(1rem,5.5cqw,1.8rem)] leading-tight">
-                      {prefix ? `${prefix} ` : ''}{name}
+                      {guestName}
+                    </span>
+                    <span className="font-cormorant italic text-[#1A1A1A] mt-1 text-[clamp(0.75rem,3.5cqw,1.1rem)] leading-snug">
+                      to celebrate our special day with us
                     </span>
                   </motion.span>
                 )}

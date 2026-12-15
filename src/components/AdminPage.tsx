@@ -1,48 +1,24 @@
 import React, { useState } from 'react';
+import { PREFIXES, COUPLE, formatDisplayName, buildInviteLink, buildInviteMessage } from '../guest';
 
-const prefixes = [
-  "Mr.",
-  "Mrs.",
-  "Miss",
-  "Mr. & Mrs.",
-  "Family",
-  "Dear"
-];
 
 export const AdminPage: React.FC = () => {
-  const [prefix, setPrefix] = useState(prefixes[0]);
+  const [prefix, setPrefix] = useState<string>(PREFIXES[0]);
   const [name, setName] = useState('');
   const [generatedLink, setGeneratedLink] = useState('');
+  const [displayName, setDisplayName] = useState('');
   const [copiedLink, setCopiedLink] = useState(false);
   const [copiedMessage, setCopiedMessage] = useState(false);
 
   const handleGenerate = () => {
     if (!name.trim()) return;
-    const url = new URL(window.location.origin);
-    url.searchParams.set('prefix', prefix);
-    url.searchParams.set('name', name.trim());
-    setGeneratedLink(url.toString());
+    setGeneratedLink(buildInviteLink(window.location.origin, prefix, name));
+    setDisplayName(formatDisplayName(prefix, name));
     setCopiedLink(false);
     setCopiedMessage(false);
   };
 
-  const getMessageTemplate = () => {
-    return `Dear ${prefix} ${name.trim()} ❤️
-
-With joyful hearts, we warmly invite you to celebrate one of the most special days of our lives as we begin our journey together.
-
-📅 Sunday, 24th January 2027 at 10.00 AM
-📍 Sirimali Grand Meridian, Narammala
-
-Please view our wedding invitation and all the event details through the link below 🌐:
-
-${generatedLink}
-
-Your presence would truly mean the world to us, and we would be honored to celebrate this beautiful moment together.
-
-With love,
-❤️ Dilki & Dilan`;
-  };
+  const getMessageTemplate = () => buildInviteMessage(displayName, generatedLink);
 
   const handleCopyLink = async () => {
     if (!generatedLink) return;
@@ -69,7 +45,7 @@ With love,
   return (
     <div className="min-h-screen bg-[#111111] flex items-center justify-center p-6 font-sans">
       <div className="bg-[#1a1a1a] p-8 rounded-2xl shadow-2xl w-full max-w-md border border-[#A68846]/30 relative z-10">
-        <h1 className="text-3xl font-serif text-[#A68846] mb-8 text-center" style={{ textShadow: "0 0 20px rgba(166,136,70,0.5)" }}>Dilki &amp; Dilan<br/><span className="text-lg">Link Generator</span></h1>
+        <h1 className="text-3xl font-serif text-[#A68846] mb-8 text-center" style={{ textShadow: "0 0 20px rgba(166,136,70,0.5)" }}>{COUPLE.bride} &amp; {COUPLE.groom}<br/><span className="text-lg">Link Generator</span></h1>
         
         <div className="space-y-6">
           <div>
@@ -79,7 +55,7 @@ With love,
               onChange={(e) => setPrefix(e.target.value)}
               className="w-full bg-black/50 border border-[#A68846]/50 text-[#A68846] rounded-lg p-3 focus:outline-none focus:border-[#A68846] transition-colors cursor-pointer"
             >
-              {prefixes.map(p => <option key={p} value={p}>{p}</option>)}
+              {PREFIXES.map(p => <option key={p} value={p}>{p}</option>)}
             </select>
           </div>
 
@@ -89,7 +65,7 @@ With love,
               type="text" 
               value={name} 
               onChange={(e) => setName(e.target.value)}
-              placeholder="e.g. Kasun"
+              placeholder="e.g. Sanjaya"
               className="w-full bg-black/50 border border-[#A68846]/50 text-[#A68846] rounded-lg p-3 focus:outline-none focus:border-[#A68846] transition-colors placeholder:text-[#A68846]/30"
             />
           </div>
@@ -111,23 +87,24 @@ With love,
               <div className="break-words whitespace-pre-wrap bg-black/40 p-3 rounded border border-white/5 text-xs leading-relaxed">
                 {getMessageTemplate()}
               </div>
-              
-              <div className="flex flex-col sm:flex-row gap-3 mt-2">
-                <button 
-                  onClick={handleCopyLink}
-                  className="flex-1 py-2 border border-[#A68846] text-[#A68846] font-bold uppercase tracking-wider text-xs rounded-lg hover:bg-[#A68846]/10 transition-colors flex items-center justify-center gap-2"
-                >
-                  {copiedLink ? '✓ Copied!' : 'Copy Link Only'}
-                </button>
-                <button 
-                  onClick={handleCopyMessage}
-                  className="flex-1 py-2 bg-[#A68846] text-[#111111] font-bold uppercase tracking-wider text-xs rounded-lg hover:bg-[#91763A] transition-colors flex items-center justify-center gap-2"
-                >
-                  {copiedMessage ? '✓ Copied!' : 'Copy Full Message'}
-                </button>
-              </div>
             </div>
           )}
+          <div className="flex flex-col sm:flex-row gap-3 mt-2">
+            <button 
+              onClick={handleCopyLink}
+              disabled={!generatedLink}
+              className="flex-1 py-2 border border-[#A68846] text-[#A68846] font-bold uppercase tracking-wider text-xs rounded-lg hover:bg-[#A68846]/10 transition-colors disabled:opacity-40 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+            >
+              {copiedLink ? '✓ Link copied!' : 'Copy Link Only'}
+            </button>
+            <button 
+              onClick={handleCopyMessage}
+              disabled={!generatedLink}
+              className="flex-1 py-2 bg-[#A68846] text-[#111111] font-bold uppercase tracking-wider text-xs rounded-lg hover:bg-[#91763A] transition-colors disabled:opacity-40 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+            >
+              {copiedMessage ? '✓ Message copied!' : 'Copy Full Message'}
+            </button>
+          </div>
         </div>
       </div>
       

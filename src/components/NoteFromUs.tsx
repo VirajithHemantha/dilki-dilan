@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'motion/react';
-import { useSearchParams } from 'react-router-dom';
+import { useGuestName } from '../guest';
 import { Divider } from './Ornaments';
 
 interface PersonCardProps {
@@ -33,10 +33,7 @@ const PersonCard: React.FC<PersonCardProps> = ({ relation, family, name, outer, 
 );
 
 export const NoteFromUs: React.FC = () => {
-  const [searchParams] = useSearchParams();
-  const prefix = searchParams.get('prefix');
-  const name = searchParams.get('name');
-  const guestName = name ? `${prefix ? `${prefix} ` : ''}${name}` : null;
+  const guestName = useGuestName();
 
   return (
     <section
